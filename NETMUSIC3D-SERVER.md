@@ -19,7 +19,9 @@ sudo apt-get install -y build-essential python3 git ca-certificates
 ```
 
 On macOS, install Xcode Command Line Tools if absent (`xcode-select --install`).
-Install/activate Node with your existing nvm installation:
+Node does not need to be installed in advance: setup reuses a compatible Node 16
+or downloads a SHA-256-verified Node 16.20.2 into `.runtime/node`, without changing
+global Node or shell profiles. Alternatively select your existing nvm runtime:
 
 ```sh
 nvm install 16.20.2
@@ -40,12 +42,14 @@ directory and run the same two scripts. This standalone server has no Git
 submodules. Node dependencies are installed locally on the destination machine;
 never copy `node_modules` from macOS to Linux or between CPU architectures.
 
-The setup copies missing configuration samples, installs locked dependencies,
-migrates SQLite and runs receiver tests. Example seeds run only when no database
+The setup checks that the server is stopped, prepares locked dependencies in a
+staging directory, verifies the SQLite binding and runs receiver tests before
+migrating SQLite. Existing dependencies are retained for recovery. Example seeds run only when no database
 exists. Stop the server before setup/update. Existing databases are backed up
 before migrations, including any WAL/SHM sidecars. If first-time initialization
-fails, inspect the error before retrying: the partial database is treated as
-existing and is never automatically reset or reseeded.
+fails, the failed initial database is retained as `.failed-*` and an existing
+database snapshot is restored after handles close. Logs identify the failing
+phase and backup path; fix the error before retrying.
 
 The repository includes example TLS material and example seed accounts; setup
 does not copy credentials, private runtime data or accounts from another host.
@@ -104,3 +108,14 @@ and `node tests/logger-resilience-test.js` to check these components without
 starting a server. Stop the running server before updating and restart it
 with the usual launcher afterward; updating source does not replace a live
 Node process.
+
+## Installation diagnostics
+
+Logs live in `~/.netmusic3d/install-logs`. `--offline` refuses downloads and
+requires a compatible existing runtime and populated npm caches. Use
+`NETMUSIC_NODE_BIN=/absolute/path/to/node` to select an explicit Node 16.
+The launcher reuses the runtime without downloading one. Ubuntu/Debian setup
+can request sudo to install missing native build prerequisites; Xcode licenses
+require manual completion on macOS. No ports/firewall rules or system services
+are installed automatically. An active installer lock must be resolved before
+launching the server. Keep logs, dependency backups and database snapshots.
