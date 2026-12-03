@@ -1,0 +1,35 @@
+'use strict'
+const assert = require('assert')
+const fs = require('fs')
+const os = require('os')
+const path = require('path')
+const {spawnSync} = require('child_process')
+const load = require('../receiver/experiment-scenarios')
+const {defaults} = require('../receiver/scenario-registry')
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'netmusic-experiment-'))
+try {
+  assert.strictEqual(load({}).registry, defaults)
+  assert.strictEqual(load({CORELINK_EXPERIMENT_SCENARIOS: ''}).registry, defaults)
+  const file = path.join(dir, 'profiles.json')
+  const definitions = require('../receiver/scenarios.json').map(p => ({...p, lossProbability: 0}))
+  fs.writeFileSync(file, JSON.stringify(definitions))
+  const selected = load({CORELINK_EXPERIMENT_SCENARIOS: file})
+  assert.strictEqual(selected.registry.get(0).lossProbability, 0)
+  assert.strictEqual(defaults.get(0).lossProbability, 0.001)
+  assert.strictEqual(selected.provenance.sha256.length, 64)
+  assert.strictEqual(selected.provenance.profiles.length, 5)
+  fs.writeFileSync(file, JSON.stringify(definitions.slice(1)))
+  assert.throws(() => load({CORELINK_EXPERIMENT_SCENARIOS: file}), /IDs 0..4/)
+  fs.writeFileSync(file, JSON.stringify(definitions.map(p => ({...p, jitterMs: -1}))))
+  assert.throws(() => load({CORELINK_EXPERIMENT_SCENARIOS: file}), /jitterMs/)
+  fs.writeFileSync(file, '{')
+  assert.throws(() => load({CORELINK_EXPERIMENT_SCENARIOS: file}), SyntaxError)
+  assert.throws(() => load({CORELINK_EXPERIMENT_SCENARIOS: path.join(dir, 'missing')}), /ENOENT/)
+  const refused = spawnSync(process.execPath, [path.join(__dirname, '../corelink.js')], {
+    env: {...process.env, CORELINK_EXPERIMENT_SCENARIOS: path.join(dir, 'missing')},
+    encoding: 'utf8', timeout: 5000
+  })
+  assert.notStrictEqual(refused.status, 0)
+  assert(refused.stderr.includes(path.join(dir, 'missing')), 'Startup must fail on the explicit profile before opening sockets/config/database')
+  console.log('PASS explicit experiment registry, unchanged defaults, provenance and invalid-file refusal')
+} finally { fs.rmSync(dir, {recursive: true, force: true}) }
