@@ -35,6 +35,8 @@ for python in "${PYTHON:-}" "$(command -v python3.11 2>/dev/null || true)" /opt/
 done
 nm_phase 'Resolve compatible Node runtime'
 nm_node16
+mkdir -p "$NM_SERVER_ROOT/.runtime"
+printf '%s\n' "$NM_NODE" > "$NM_SERVER_ROOT/.runtime/node-path"
 nm_phase 'Stage locked dependencies and validate the native SQLite module'
 mkdir -p "$NM_SERVER_ROOT/.runtime"
 STAGE="$(mktemp -d "$NM_SERVER_ROOT/.runtime/deps-stage.XXXXXX")"
