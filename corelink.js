@@ -11,7 +11,10 @@
  */
 
 const serverVersion = 'v6.0.0.3'
+// Validate an explicitly selected research profile before opening server sockets.
+const receiverScenarios = require('./receiver/experiment-scenarios')()
 const timingDiagnostics = require('./timing-diagnostics')()
+timingDiagnostics.event('receiver_scenarios', receiverScenarios.provenance)
 const timingNow = () => Number(process.hrtime.bigint()) / 1e6
 const trafficMetrics = require('./traffic-metrics')((event, data) => timingDiagnostics.event(event, data))
 const trafficMetricsTimer = setInterval(() => trafficMetrics.flush(), 1000)
@@ -4144,7 +4147,7 @@ async function run() {
     },
   }
 
-  const receiverLinks = require('./receiver-link')({ source, target, streamRelay, emit: (event,data) => timingDiagnostics.event(event,data), account: (status,sid,rid,packet) => trafficMetrics.observe('selection',sid,rid,packet,status) })
+  const receiverLinks = require('./receiver-link')({ source, target, streamRelay, scenarios: receiverScenarios.registry, emit: (event,data) => timingDiagnostics.event(event,data), account: (status,sid,rid,packet) => trafficMetrics.observe('selection',sid,rid,packet,status) })
   const receiverLinkTimer = setInterval(() => receiverLinks.pump(), 2)
   receiverLinkTimer.unref()
   functions.receiverLink = {
