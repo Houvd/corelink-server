@@ -119,3 +119,17 @@ can request sudo to install missing native build prerequisites; Xcode licenses
 require manual completion on macOS. No ports/firewall rules or system services
 are installed automatically. An active installer lock must be resolved before
 launching the server. Keep logs, dependency backups and database snapshots.
+
+## Thesis profiles and client menu
+
+Use `bash scripts/start-thesis-tests.sh --check` to validate the experimental
+profile set without opening ports. Start it manually with
+`bash scripts/start-thesis-tests.sh`; the normal launcher retains production
+profiles. The receiver starts the actual perturbation with Start bandwidth test.
+
+Clients with catalog discovery show the loaded server names, descriptions and
+stage durations, including the 330-second capacity-drop/recovery cycle. They
+cannot select an unloaded set. Catalog lookup is authenticated, scoped to the
+receiver and read-only; it does not start, stop or renew a simulation. Older
+clients require the ID mapping in `experiments/network-validation/README.md`.
+Restart the server after updating configuration or runtime source.
