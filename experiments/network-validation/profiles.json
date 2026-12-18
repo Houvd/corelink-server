@@ -1,0 +1,180 @@
+[
+  {
+    "periodSeconds": 330,
+    "stages": [
+      {
+        "untilSeconds": 330,
+        "fraction": 1
+      }
+    ],
+    "rippleAmplitude": 0,
+    "rippleFrequency": 2.1,
+    "rippleSeedScale": 0.01,
+    "rippleUntilSeconds": 0,
+    "backgroundFraction": 0,
+    "backgroundBurst": false,
+    "backgroundPeriodSeconds": 1,
+    "backgroundDuty": 0.25,
+    "backgroundHigh": 2.5,
+    "backgroundLow": 0.5,
+    "backgroundSeedScale": 0.013,
+    "burstyLoss": false,
+    "badEntryProbability": 0.0015,
+    "badExitProbability": 0.25,
+    "badCapacityFactor": 1,
+    "badLossProbability": 0.35,
+    "lossProbability": 0,
+    "delayMs": 10,
+    "jitterMs": 0,
+    "reorderProbability": 0,
+    "reorderDelayMs": 10,
+    "duplicateProbability": 0,
+    "duplicateDelayMs": 1,
+    "id": 0,
+    "name": "clean-delay-10ms"
+  },
+  {
+    "periodSeconds": 330,
+    "stages": [
+      {
+        "untilSeconds": 60,
+        "fraction": 1
+      },
+      {
+        "untilSeconds": 120,
+        "fraction": 0.4
+      },
+      {
+        "untilSeconds": 330,
+        "fraction": 1
+      }
+    ],
+    "rippleAmplitude": 0,
+    "rippleFrequency": 2.1,
+    "rippleSeedScale": 0.01,
+    "rippleUntilSeconds": 0,
+    "backgroundFraction": 0,
+    "backgroundBurst": false,
+    "backgroundPeriodSeconds": 1,
+    "backgroundDuty": 0.25,
+    "backgroundHigh": 2.5,
+    "backgroundLow": 0.5,
+    "backgroundSeedScale": 0.013,
+    "burstyLoss": false,
+    "badEntryProbability": 0.0015,
+    "badExitProbability": 0.25,
+    "badCapacityFactor": 1,
+    "badLossProbability": 0.35,
+    "lossProbability": 0,
+    "delayMs": 10,
+    "jitterMs": 0,
+    "reorderProbability": 0,
+    "reorderDelayMs": 10,
+    "duplicateProbability": 0,
+    "duplicateDelayMs": 1,
+    "id": 1,
+    "name": "capacity-step"
+  },
+  {
+    "periodSeconds": 330,
+    "stages": [
+      {
+        "untilSeconds": 330,
+        "fraction": 1
+      }
+    ],
+    "rippleAmplitude": 0,
+    "rippleFrequency": 2.1,
+    "rippleSeedScale": 0.01,
+    "rippleUntilSeconds": 0,
+    "backgroundFraction": 0,
+    "backgroundBurst": false,
+    "backgroundPeriodSeconds": 1,
+    "backgroundDuty": 0.25,
+    "backgroundHigh": 2.5,
+    "backgroundLow": 0.5,
+    "backgroundSeedScale": 0.013,
+    "burstyLoss": false,
+    "badEntryProbability": 0.0015,
+    "badExitProbability": 0.25,
+    "badCapacityFactor": 1,
+    "badLossProbability": 0.35,
+    "lossProbability": 0.01,
+    "delayMs": 10,
+    "jitterMs": 0,
+    "reorderProbability": 0,
+    "reorderDelayMs": 10,
+    "duplicateProbability": 0,
+    "duplicateDelayMs": 1,
+    "id": 2,
+    "name": "iid-loss-1pct"
+  },
+  {
+    "periodSeconds": 330,
+    "stages": [
+      {
+        "untilSeconds": 330,
+        "fraction": 1
+      }
+    ],
+    "rippleAmplitude": 0,
+    "rippleFrequency": 2.1,
+    "rippleSeedScale": 0.01,
+    "rippleUntilSeconds": 0,
+    "backgroundFraction": 0,
+    "backgroundBurst": false,
+    "backgroundPeriodSeconds": 1,
+    "backgroundDuty": 0.25,
+    "backgroundHigh": 2.5,
+    "backgroundLow": 0.5,
+    "backgroundSeedScale": 0.013,
+    "burstyLoss": false,
+    "badEntryProbability": 0.0015,
+    "badExitProbability": 0.25,
+    "badCapacityFactor": 1,
+    "badLossProbability": 0.35,
+    "lossProbability": 0,
+    "delayMs": 10,
+    "jitterMs": 8,
+    "reorderProbability": 0,
+    "reorderDelayMs": 10,
+    "duplicateProbability": 0,
+    "duplicateDelayMs": 1,
+    "id": 3,
+    "name": "jitter-uniform-8ms"
+  },
+  {
+    "periodSeconds": 330,
+    "stages": [
+      {
+        "untilSeconds": 330,
+        "fraction": 1
+      }
+    ],
+    "rippleAmplitude": 0,
+    "rippleFrequency": 2.1,
+    "rippleSeedScale": 0.01,
+    "rippleUntilSeconds": 0,
+    "backgroundFraction": 0,
+    "backgroundBurst": false,
+    "backgroundPeriodSeconds": 1,
+    "backgroundDuty": 0.25,
+    "backgroundHigh": 2.5,
+    "backgroundLow": 0.5,
+    "backgroundSeedScale": 0.013,
+    "burstyLoss": true,
+    "badEntryProbability": 0.01,
+    "badExitProbability": 0.1,
+    "badCapacityFactor": 1,
+    "badLossProbability": 0.11,
+    "lossProbability": 0,
+    "delayMs": 10,
+    "jitterMs": 0,
+    "reorderProbability": 0,
+    "reorderDelayMs": 10,
+    "duplicateProbability": 0,
+    "duplicateDelayMs": 1,
+    "id": 4,
+    "name": "correlated-loss"
+  }
+]
