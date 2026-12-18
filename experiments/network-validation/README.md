@@ -7,16 +7,22 @@ Normal `start-netmusic3d.sh` retains the ordinary production profiles.
 
 The profile clock begins when the receiver's bandwidth test is accepted.
 The server launcher alone does not perturb audio; press Start bandwidth test on
-that receiver. Existing client menu text still describes the production profiles:
-use the ID mapping and server fingerprint for this experiment.
+that receiver. Updated clients request the loaded catalog and show these names
+and durations automatically. Connect a receiver and select a realistic test mode.
+Only the set loaded by the current server is shown; the normal launcher loads
+production profiles instead. Older clients retain production labels: use IDs
+and the server fingerprint when testing those clients, or update them first.
 
-| ID | Thesis effect | Existing client menu label |
+| ID | Updated client menu label | Thesis effect |
 | --- | --- | --- |
-| 0 | Constant capacity, 10 ms propagation, no other impairments | Fixed link + steady competing traffic |
-| 1 | 60 s full capacity, 60 s at 40%, 210 s full recovery | Extreme dip + competing bursts |
-| 2 | Independent 1% packet loss | Extreme bursty link + capacity dip |
-| 3 | Jitter +/-8 ms around 10 ms | Moderate dip + steady competing traffic |
-| 4 | Correlated loss, theoretical stationary mean 1% | Moderate dip + long recovery (138 s) |
+| 0 | Clean link | Constant capacity, 10 ms propagation, no other impairments |
+| 1 | Capacity drop and recovery | 60 s full capacity, 60 s at 40%, 210 s full recovery |
+| 2 | Independent packet loss | Independent 1% packet loss |
+| 3 | Variable delay (jitter) | Jitter +/-8 ms around 10 ms |
+| 4 | Burst packet loss | Correlated loss, theoretical stationary mean 1% |
+
+Names and descriptions come from `profiles.json`; the authenticated read-only
+catalog request does not start, stop or renew a test.
 
 Capacity is configured on the receiver and must be calibrated before the study.
 These profiles do not establish that 6000 kbit/s is appropriate. Baseline without
