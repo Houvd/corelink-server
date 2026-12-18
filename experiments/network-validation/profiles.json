@@ -31,7 +31,9 @@
     "duplicateProbability": 0,
     "duplicateDelayMs": 1,
     "id": 0,
-    "name": "clean-delay-10ms"
+    "name": "clean-delay-10ms",
+    "label": "Clean link",
+    "description": "Constant capacity and 10 ms propagation; no induced loss, jitter or background traffic."
   },
   {
     "periodSeconds": 330,
@@ -73,7 +75,9 @@
     "duplicateProbability": 0,
     "duplicateDelayMs": 1,
     "id": 1,
-    "name": "capacity-step"
+    "name": "capacity-step",
+    "label": "Capacity drop and recovery",
+    "description": "60 s at full capacity, 60 s reduced, then 210 s full recovery; no random loss or jitter."
   },
   {
     "periodSeconds": 330,
@@ -107,7 +111,9 @@
     "duplicateProbability": 0,
     "duplicateDelayMs": 1,
     "id": 2,
-    "name": "iid-loss-1pct"
+    "name": "iid-loss-1pct",
+    "label": "Independent packet loss",
+    "description": "Independent 1% packet loss at constant capacity."
   },
   {
     "periodSeconds": 330,
@@ -141,7 +147,9 @@
     "duplicateProbability": 0,
     "duplicateDelayMs": 1,
     "id": 3,
-    "name": "jitter-uniform-8ms"
+    "name": "jitter-uniform-8ms",
+    "label": "Variable delay (jitter)",
+    "description": "Uniform delay variation of +/-8 ms around 10 ms, without induced packet loss."
   },
   {
     "periodSeconds": 330,
@@ -175,6 +183,8 @@
     "duplicateProbability": 0,
     "duplicateDelayMs": 1,
     "id": 4,
-    "name": "correlated-loss"
+    "name": "correlated-loss",
+    "label": "Burst packet loss",
+    "description": "Correlated loss with a theoretical stationary mean of 1%; no capacity drop."
   }
 ]
