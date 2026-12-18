@@ -13,6 +13,8 @@
 const serverVersion = 'v6.0.0.3'
 // Validate an explicitly selected research profile before opening server sockets.
 const receiverScenarios = require('./receiver/experiment-scenarios')()
+const receiverScenarioCatalog = Object.freeze({catalogVersion:1, scenarioSet:receiverScenarios.provenance.mode,
+  scenarioSha256:receiverScenarios.provenance.sha256, profiles:receiverScenarios.registry.list()})
 const timingDiagnostics = require('./timing-diagnostics')()
 timingDiagnostics.event('receiver_scenarios', receiverScenarios.provenance)
 const timingNow = () => Number(process.hrtime.bigint()) / 1e6
@@ -4157,7 +4159,11 @@ async function run() {
       const owner = tokens[message.token] || apps[message.token]
       const id = message.receiverID
       if (!owner || owner.conn !== conn || !Number.isInteger(id) || !target[id] || !owner.streams.includes(id)) return { statusCode: 1, message: 'Receiver link requires its owning control connection' }
-      if (message.version !== 1 || typeof message.enabled !== 'boolean') return {statusCode:1,message:'Unsupported receiver link request'}
+      if (message.version !== 1) return {statusCode:1,message:'Unsupported receiver link request'}
+      // Read-only discovery deliberately omits enabled. Older servers reject it
+      // before stop/configure, so a new client cannot stop an old server's test.
+      if (message.describe === true) return {statusCode:0,version:1,scope:'receiver-total',...receiverScenarioCatalog}
+      if (typeof message.enabled !== 'boolean') return {statusCode:1,message:'Unsupported receiver link request'}
       if (!message.enabled) { receiverLinks.stop(id); return {statusCode:0,version:1} }
       if (typeof message.simulation !== 'boolean' || typeof message.adaptive !== 'boolean' || !Number.isFinite(message.capacityBps) || message.capacityBps<32000 || message.capacityBps>100000000 || !Number.isInteger(message.profile) || !receiverLinks.supportsProfile(message.profile) || !Number.isInteger(message.seed) || message.seed<1 || message.seed>1000000) return {statusCode:1,message:'Invalid receiver link parameters'}
       receiverLinks.configure(id,{simulation:message.simulation,adaptive:message.adaptive,capacityBps:message.capacityBps,profile:message.profile,seed:message.seed})

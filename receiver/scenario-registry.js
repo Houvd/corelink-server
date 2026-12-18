@@ -11,6 +11,8 @@ function createRegistry(definitions) {
   const nonnegative=['rippleFrequency','rippleSeedScale','rippleUntilSeconds','backgroundHigh','backgroundLow','backgroundSeedScale','delayMs','jitterMs','reorderDelayMs','duplicateDelayMs']
   for(const input of definitions) {
     if(!input || !Number.isSafeInteger(input.id) || input.id<0 || profiles.has(input.id) || typeof input.name!=='string' || !input.name) throw new TypeError('Invalid or duplicate scenario ID/name')
+    if (input.label !== undefined && (typeof input.label !== 'string' || !input.label.trim() || input.label.length > 120)) throw new TypeError('Invalid scenario label')
+    if (input.description !== undefined && (typeof input.description !== 'string' || input.description.length > 1000)) throw new TypeError('Invalid scenario description')
     for(const key of probabilities) if(!Number.isFinite(input[key]) || input[key]<0 || input[key]>1) throw new TypeError(`Invalid scenario ${key}`)
     for(const key of nonnegative) if(!Number.isFinite(input[key]) || input[key]<0) throw new TypeError(`Invalid scenario ${key}`)
     for(const key of ['periodSeconds','backgroundPeriodSeconds']) if(!Number.isFinite(input[key]) || input[key]<=0) throw new TypeError(`Invalid scenario ${key}`)
@@ -36,6 +38,13 @@ function createRegistry(definitions) {
     const ripple=phase>=p.rippleUntilSeconds ? 1 : 1+p.rippleAmplitude*Math.sin(elapsed*p.rippleFrequency+options.seed*p.rippleSeedScale)
     return options.capacityBps*fraction*ripple
   }
-  return Object.freeze({has:id=>profiles.has(id),get,capacity})
+  const list=()=>[...profiles.values()].map(p=>({
+    id:p.id, name:p.name, label:p.label||p.name.replace(/-/g,' '), description:p.description||'',
+    periodSeconds:p.periodSeconds, stages:p.stages.map(s=>({...s})), delayMs:p.delayMs,
+    jitterMs:p.jitterMs, lossProbability:p.lossProbability, backgroundFraction:p.backgroundFraction,
+    rippleAmplitude:p.rippleAmplitude, burstyLoss:p.burstyLoss,
+    reorderProbability:p.reorderProbability, duplicateProbability:p.duplicateProbability
+  }))
+  return Object.freeze({has:id=>profiles.has(id),get,capacity,list})
 }
 module.exports={createRegistry,defaults:createRegistry(require('./scenarios.json'))}

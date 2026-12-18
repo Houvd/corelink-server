@@ -31,7 +31,9 @@
     "duplicateProbability": 0.001,
     "duplicateDelayMs": 1,
     "id": 0,
-    "name": "fixed"
+    "name": "fixed",
+    "label": "Fixed capacity with competing traffic",
+    "description": "Constant nominal capacity with steady competing traffic and the configured loss/jitter."
   },
   {
     "periodSeconds": 24,
@@ -77,7 +79,9 @@
     "duplicateProbability": 0.001,
     "duplicateDelayMs": 1,
     "id": 1,
-    "name": "competing-traffic"
+    "name": "competing-traffic",
+    "label": "Capacity dips and competing bursts",
+    "description": "Repeating 24-second capacity cycle with bursty competing traffic."
   },
   {
     "periodSeconds": 24,
@@ -123,7 +127,9 @@
     "duplicateProbability": 0.001,
     "duplicateDelayMs": 1,
     "id": 2,
-    "name": "bursty-loss"
+    "name": "bursty-loss",
+    "label": "Capacity dips with burst losses",
+    "description": "Capacity cycle and competing traffic with additional correlated bad-link episodes."
   },
   {
     "periodSeconds": 24,
@@ -169,7 +175,9 @@
     "duplicateProbability": 0.001,
     "duplicateDelayMs": 1,
     "id": 3,
-    "name": "moderate-recovery"
+    "name": "moderate-recovery",
+    "label": "Moderate capacity dips",
+    "description": "Repeating 24-second moderate capacity cycle with steady competing traffic."
   },
   {
     "periodSeconds": 138,
@@ -215,6 +223,8 @@
     "duplicateProbability": 0.001,
     "duplicateDelayMs": 1,
     "id": 4,
-    "name": "long-recovery"
+    "name": "long-recovery",
+    "label": "Moderate dip and long recovery",
+    "description": "A moderate dip followed by a long recovery phase; 138-second cycle."
   }
 ]
